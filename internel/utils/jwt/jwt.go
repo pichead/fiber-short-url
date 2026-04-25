@@ -8,7 +8,19 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-func GenerateToken(secret string, payload jwt.MapClaims) (string, error) {
+type Jwt interface {
+	GenerateToken(secret string, payload jwt.MapClaims) (string, error)
+	DecodeToken(tokenString string, secret string) (jwt.MapClaims, error)
+}
+
+type jwtSecret struct {
+}
+
+func NewJwt() Jwt {
+	return &jwtSecret{}
+}
+
+func (j *jwtSecret) GenerateToken(secret string, payload jwt.MapClaims) (string, error) {
 	if secret == "" {
 		return "", errors.New("secret is empty")
 	}
@@ -31,7 +43,7 @@ func GenerateToken(secret string, payload jwt.MapClaims) (string, error) {
 	return token.SignedString([]byte(secret))
 }
 
-func DecodeToken(tokenString string, secret string) (jwt.MapClaims, error) {
+func (j *jwtSecret) DecodeToken(tokenString string, secret string) (jwt.MapClaims, error) {
 	if secret == "" {
 		return nil, errors.New("secret is empty")
 	}

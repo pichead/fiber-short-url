@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/pichead/movie-app-core-api/internel/entities"
+	"github.com/pichead/short-core-api/internel/domain/entities"
 )
 
 // APIKeyModel คือ Database Model (Infrastructure Layer)
@@ -35,14 +35,12 @@ func (m *APIKeyModel) ToEntity() *entities.APIKey {
 	}
 }
 
-// FromEntity แปลงจาก Entity (Domain) เป็น Model (Infra)
-func FromEntity(e *entities.APIKey) *APIKeyModel {
+// FromAPIKeyEntity แปลงจาก Entity (Domain) เป็น Model (Infra)
+func FromAPIKeyEntity(e *entities.APIKey) *APIKeyModel {
 	return &APIKeyModel{
-		ID:        e.ID,
-		UserID:    e.UserID,
-		Key:       e.Key,
-		IsActive:  e.IsActive,
-		CreatedAt: e.CreatedAt,
-		UpdatedAt: e.UpdatedAt,
+		ID:       e.ID,
+		UserID:   e.UserID,
+		Key:      e.Key,
+		IsActive: e.IsActive,
 	}
 }

@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/pichead/movie-app-core-api/internel/config"
-	"github.com/pichead/movie-app-core-api/internel/infrastructure/server"
+	"github.com/pichead/short-core-api/internel/config"
+	"github.com/pichead/short-core-api/internel/infrastructure/server"
 )
 
 func main() {
